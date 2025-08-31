@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Часто задаваемые вопросы{% endblock %}
+
+{% block content %}
+
+<div class="faq-page-header">
+    <h1>Вопросы</h1>
+    <p class="lead">Ответы на основные вопросы о системе оценки эффективности.</p>
+</div>
+
+<div class="faq-container">
+    {% for category in categories %}
+    <div class="faq-category">
+        <h2 class="faq-category-title">{{ category }}</h2>
+        {% for item in faq_items if item.category == category %}
+        <div class="faq-question-item">
+            <h3 class="faq-question">{{ item.question }}</h3>
+            <div class="faq-answer">
+                <p>{{ item.answer }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+
+<div class="faq-action-buttons">
+    <a href="{{ url_for('views.index') }}" class="btn btn-outline">На главную</a>
+</div>
+
+{% endblock %}
